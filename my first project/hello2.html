@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>shopping now</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        #header-1 {
+            background-color: #f8f8f8;
+            padding: 20px;
+            display: flex;
+
+            justify-content: space-between;
+            align-items:  left;
+        }
+         
+        #navbar {
+            list-style-type: none;
+           display: flex;
+           align-items: center;
+           justify-content: center;
+        }
+        #navbar li {
+            display: inline;
+            margin-right: 20px;
+        }
+        #navbar a {
+            text-decoration: none;
+            color: #333;
+            
+        }
+        .top-1 .logo {
+            width: 50px;
+            height: 50px;
+            margin-right: 10px;
+            border-radius: 15px;
+            display: inline-block;
+            align-items: center;
+            justify-content: center;
+        }
+        .top-1 span {
+            font-size: 20px;
+            font-weight: bold;
+            color: #333;
+            display: inline-block;
+            vertical-align: calc(50% - 0px);
+            font-family: 'dancing script', cursive;
+            margin-left: 0px;
+        }
+         #input-type {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 70px;
+            margin-right: 20px;
+            
+        }
+    </style>
+</head>
+<body>
+      
+    <section id="header-1" class="top-1">
+       <a href="#"> <img src="/Gourishop.png .png" class="logo" alt=""><span>GOURI</span></a>
+       <div id="input-type">
+        <input type="text" placeholder="Search...">
+        <button type="submit">Search</button>
+       </div>
+    <div>
+        <ul id="navbar">
+            <li><a class="active" href="hello.html">HOME</a></li>
+            <li><a href="shop.html">SHOP</a></li>
+            <li><a href="blog.html">BLOG</a></li>
+            <li><a href="about.html">ABOUT</a></li>
+            <li><a href="contact.html">CONTACT</a></li>
+            <li><a href="fa-solid fa-bag-shopping"><i class="fa-solid fa-bag-shopping"></i></a></li>
+        </ul>
+    </div>
+    <section class="overlay">
+    <div class="popup">
+      <button id="toggel"> <i class="fa-solid fa-list"> </i></button>
+    <div class="content">
+        <ul id="content2">
+           <button id="cross"> <i class="fa-solid fa-x" id="icon" ></i></button>
+            <li><a href="">HOME</a></li>
+            <li><a href="">SHOP</a></li>
+            <li><a href="">BLOG</a></li>
+            <li><a href="">ABOUT</a></li>
+            <li><a href="">CONTACT</a></li>
+    </div>
+    </div>
+
+</section>
+</section>
+<script src="https://kit.fontawesome.com/4042a7449a.js" crossorigin="anonymous"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const darkModeToggle = document.getElementById('darkModeToggle');
+        const body = document.body;
+
+        // Optional: Check for saved theme in local storage on page load
+        if (localStorage.getItem('theme') === 'dark') {
+            body.classList.add('dark-mode');
+            darkModeToggle.checked = true; // Set toggle state if dark mode is active
+        }
+
+        darkModeToggle.addEventListener('change', () => {
+            if (darkModeToggle.checked) {
+                body.classList.add('dark-mode');
+                localStorage.setItem('theme', 'dark'); // Save theme preference
+            } else {
+                body.classList.remove('dark-mode');
+                localStorage.setItem('theme', 'light'); // Save theme preference
+            }
+        });
+    });
+
+</script>
+</body>
+</html>

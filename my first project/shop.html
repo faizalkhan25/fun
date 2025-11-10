@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>shopping now</title>
+    <style>
+        body {
+        margin: 0;
+        padding: 0;
+        transition: filter 0.5s ease-in-out;
+    }
+       
+   
+    
+        #header-1 {
+            background-color: #e8e8e8;
+            padding: 20px;
+            display: flex;
+            position: fixed;
+            top: 0;
+            right: 0;
+            left: 0;
+            justify-content: space-between;
+            z-index: 100;
+        }
+         
+        #navbar {
+            list-style-type: none;
+           display: flex;
+           align-items: center;
+           justify-content: center;
+        }
+        #navbar li {
+            display: inline;
+            margin-right: 20px;
+        }
+        #navbar a {
+            text-decoration: none;
+            color: #333;
+            transition: 0s ease;
+            }
+        #navbar a:hover {
+            color: #ff69b4;
+            text-decoration: underline;
+        }
+        .top-1 .logo {
+            width: 50px;
+            height: 50px; 
+            margin-right: 10px;
+            border-radius: 15px;
+            display: inline-block;
+            align-items: center;
+            justify-content: center;
+        }
+        
+
+        .top-1 span {
+            font-size: 20px;
+            font-weight: bold;
+            color: #333;
+            display: inline-block;
+            vertical-align: calc(50% - 0px);
+            font-family: 'dancing script', cursive;
+            margin-left: 0px;
+        }
+        .top-1 .top-2 {
+            box-sizing: border-box;
+            cursor: pointer;
+            transition: 0s ease;
+            
+        }
+        .top-1 .top-2:hover {
+            border: olive 2px solid;
+            padding: 2px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        #input-type {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            
+        }
+        #input-type input[type="text"] {
+            padding: 10px 15px;
+            border: 2px solid #ccc;
+            border-radius: 25px;
+            width: 300px;
+            outline: none;
+            font-size: 16px;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+        #input-type input[type="text"]:focus {
+            border-color: #ff69b4;
+            box-shadow: 0 0 8px #ff69b433;
+        }
+        #input-type button {
+            padding: 10px 20px;
+            margin-left: 10px;
+            border: none;
+            border-radius: 25px;
+            background: linear-gradient(90deg, #ff69b4 0%, #ffb347 100%);
+            color: #fff;
+            font-size: 16px;
+            cursor: pointer;
+            transition:  0.3s, box-shadow 0.3s;
+        }
+        #input-type button:hover {
+            background: linear-gradient(90deg, #ffb347 0%, #ff69b4 100%);
+            box-shadow: 0 2px 8px #ff69b433;
+        }
+        .overlay{
+            position: relative;
+            top: 0px;
+            left: 0%;
+            right: 0%;
+            width: 100%;
+            height: 100%;
+            font-size: large;
+            color: #000; 
+            z-index: 99;
+            opacity: 1;
+            visibility: visible;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+            background-color: #f0f0f0 ;
+            border: #000 solid 0px;
+            height: 1000px;
+        }
+        .overlay.active {
+            opacity: 1;
+            visibility: visible;
+           
+        }
+        .popup {
+            position: relative;
+            top: 0px;
+            left: 5px;
+            font-size: 24px;
+            cursor: pointer;
+            color: #333;
+        }
+         .popup #toggel{
+            position: fixed;
+            top: 100px;
+            left: 5px;
+            font-size: 20px;
+            font-weight: bold;
+            height: 30px;
+            width: 30px;
+            border: none;
+            border-radius: 50%;
+            background-color: transparent;
+            cursor: pointer;
+            color: #333;
+            transition: 0.3s ease, box-shadow 0.3s;
+        }
+         .popup #toggel:hover{
+            background-color: #464546;
+            color: #fff;
+            box-shadow: 0 2px 8px #ff69b433;
+        }
+         
+        .container{
+            height: 600px;
+            width: 200px;
+            text-align: center;
+            box-sizing: border-box;
+            border: #000 solid 1px;
+            background-color: blanchedalmond;
+            margin: 0;
+            left: 0;
+        }
+        .content {
+            display: block;
+            top: 100px;
+            left: -200px;
+            height: 600px;
+            width: 200px;
+            border: #000 solid 1px;
+            box-sizing: border-box;
+            background-color: rgb(211, 26, 26);
+            position: fixed;
+            transition: left 0.3s ease;
+            z-index: 1000;
+        }
+        body.show-menu .content {
+            left: 0px;
+            
+        }
+        #content2  {
+           display: block;
+           align-items: center;
+           justify-content: center;
+           list-style: none;
+        }
+
+        #content2 a {
+            display: block;
+            margin: 40px;
+            font-size: 18px;
+            text-decoration: none;
+            color: #000;
+            list-style: none;
+            left: 10px;
+        }
+        #content2 i {
+            
+            color: #000;
+            list-style: none;
+        }
+
+        #cross{
+            position: absolute;
+            top: 8px;
+            left: 160px;
+            font-size: 15px;
+            height: 25px;
+            width: 25px;
+            border: none;
+            cursor: pointer;
+            background-color: transparent;
+            border-radius: 50%;
+            color: #333;
+            transition: 0.3s ease, box-shadow 0.3s;
+        }
+
+        #cross :hover{
+            color: #fff;
+            background-color: #464546;
+            box-shadow: 0 2px 8px #46454633;
+            border-radius: 50%;
+        }
+        
+        
+        
+    </style>
+</head>
+<body class="body">
+      
+    <section id="header-1" class="top-1">
+       <a href="#" class="top-2"> <img src="/Gourishop.png .png" class="logo" alt=""><span>GOURI</span></a>
+       <div id="input-type">
+        <input type="text" placeholder="Search..." class="search-box" >
+        <button type="submit">Search</button>
+       </div>
+    <div>
+        <ul id="navbar">
+            <li><a class="active" href="hello.html">HOME</a></li>
+            <li><a href="shop.html">SHOP</a></li>
+            <li><a href="blog.html">BLOG</a></li>
+            <li><a href="about.html">ABOUT</a></li>
+            <li><a href="contact.html">CONTACT</a></li>
+            <li><a href="fa-solid fa-bag-shopping"><i class="fa-solid fa-bag-shopping"></i></a></li>
+        </ul>
+    </div>
+</section>
+<section class="overlay">
+    <div class="popup">
+      <button id="toggel"> <i class="fa-solid fa-list"> </i></button>
+    <div class="content">
+        <ul id="content2">
+           <button id="cross"> <i class="fa-solid fa-x" id="icon" ></i></button>
+            <li><a href="">HOME</a></li>
+            <li><a href="">SHOP</a></li>
+            <li><a href="">BLOG</a></li>
+            <li><a href="">ABOUT</a></li>
+            <li><a href="">CONTACT</a></li>
+    </div>
+    </div>
+
+</section>
+<script src="https://kit.fontawesome.com/4042a7449a.js" crossorigin="anonymous"></script>
+<script>
+
+    const overlay = document.querySelector('.overlay');
+    const body = document.querySelector('body');
+    const searchBox = document.querySelector('.search-box');
+    const popup = document.querySelector('.popup');
+    const clickEl = document.getElementById('toggel');
+    const cross = document.getElementById('cross');
+    const contentEl = document.getElementById('content');
+
+        searchBox.addEventListener('click', () => {
+        overlay.classList.remove('active');
+        overlay.style.filter = 'brightness(50%)';
+       });
+
+       searchBox.addEventListener('blur', () => {
+        overlay.classList.add('active');
+        overlay.style.filter = 'none';
+       });
+
+        clickEl.addEventListener('click', () => {
+       
+            document.body.classList.toggle('show-menu');
+           
+         });
+
+         cross.addEventListener('click', () =>  clickEl.click());
+
+
+           
+
+           
+   
+       
+
+</script>
+</body>
+</html>
